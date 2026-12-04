@@ -516,7 +516,7 @@ if __name__ == '__main__':
         b.write_shared()
         key = 'simple' if simple else 'settings'
         with open(os.path.join(out, 'manifest.json'), 'w') as f:
-            json.dump(manifest(simple, name, ids[key]['header'], ids[key]['module'], '1.0.4'), f, indent=2)
+            json.dump(manifest(simple, name, ids[key]['header'], ids[key]['module'], '1.0.0'), f, indent=2)
         shutil.copy(os.path.join(HERE, 'pack_icon.png'), os.path.join(out, 'pack_icon.png'))
         print(f'{folder}: {len(MOBS)} entities, {len(b.copied_rc)} render controllers, '
               f'{len(b.copied_ac)} animation controllers, {len(b.copied_anim)} animations, '
