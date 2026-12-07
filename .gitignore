@@ -38,3 +38,8 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# bedrock pack generator
+__pycache__/
+bedrock-tools/bedrock-samples/
+bedrock-tools/work/

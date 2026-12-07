@@ -1,5 +1,7 @@
-# Builds the mod jar on GitHub's servers. Push this project to a GitHub repository,
-# open the "Actions" tab, and download the jar from the "Artifacts" section of the run.
+# Builds both editions on GitHub's servers on every push and pull request.
+# Open the "Actions" tab, pick the latest run, and download from its "Artifacts" section:
+#   "classic-baby-mobs"         -> the Java (Fabric) mod .jar
+#   "classic-baby-mobs-bedrock" -> the two Bedrock resource packs (.mcpack)
 name: build
 on: [pull_request, push, workflow_dispatch]
 
@@ -25,3 +27,16 @@ jobs:
         with:
           name: classic-baby-mobs
           path: build/libs/
+      - name: build bedrock packs
+        env:
+          BEDROCK_SAMPLES: ${{ runner.temp }}/bedrock-samples
+          CBM_WORK: ${{ runner.temp }}/cbm-work
+          CBM_OUT: build/bedrock
+        run: |
+          python3 bedrock-tools/build.py
+          python3 bedrock-tools/validate.py build/bedrock/ClassicBabyMobs
+      - name: capture bedrock packs
+        uses: actions/upload-artifact@v7
+        with:
+          name: classic-baby-mobs-bedrock
+          path: build/bedrock/*.mcpack
