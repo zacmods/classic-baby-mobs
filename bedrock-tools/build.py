@@ -28,6 +28,32 @@ NEW = os.path.join(WORK, f'bed-{NEW_TAG}', 'resource_pack')
 JSON_DIRS = ['entity', 'render_controllers', 'animations', 'animation_controllers', 'models/entity', 'attachables']
 
 
+SAMPLES_URL = 'https://github.com/Mojang/bedrock-samples'
+
+
+def ensure_samples():
+    """Make sure REPO is a clone of bedrock-samples that has both tags (downloads only what is needed)."""
+    if not os.path.isdir(os.path.join(REPO, '.git')):
+        print('cloning bedrock-samples (metadata only) ...')
+        subprocess.run(['git', 'clone', '-q', '--filter=blob:none', '--no-checkout', SAMPLES_URL, REPO], check=True)
+    for tag in (OLD_TAG, NEW_TAG):
+        have = subprocess.run(['git', '-C', REPO, 'rev-parse', '-q', '--verify', f'refs/tags/{tag}'],
+                              capture_output=True).returncode == 0
+        if not have:
+            print(f'fetching tag {tag} ...')
+            subprocess.run(['git', '-C', REPO, 'fetch', '-q', '--filter=blob:none', 'origin', 'tag', tag], check=True)
+
+
+def package(folder, mcpack_path):
+    """Zip a pack folder into a .mcpack with manifest.json at the top level."""
+    import zipfile
+    with zipfile.ZipFile(mcpack_path, 'w', zipfile.ZIP_DEFLATED) as z:
+        for root, _, names in os.walk(folder):
+            for n in sorted(names):
+                full = os.path.join(root, n)
+                z.write(full, os.path.relpath(full, folder))
+
+
 def extract(tag):
     """Unpack the JSON folders of one bedrock-samples tag into WORK (only once)."""
     dest = os.path.join(WORK, f'bed-{tag}')
@@ -495,6 +521,7 @@ def manifest(simple, name, header_uuid, module_uuid, version):
 
 
 if __name__ == '__main__':
+    ensure_samples()
     extract(OLD_TAG)
     extract(NEW_TAG)
     print('indexing 26.0 ...')
@@ -505,8 +532,9 @@ if __name__ == '__main__':
     NEW_TEX = texture_files(NEW_TAG)
 
     ids = json.load(open(os.path.join(HERE, 'uuids.json')))
-    for simple, folder, name in ((False, 'ClassicBabyMobs', 'Classic Baby Mobs'),
-                                 (True, 'ClassicBabyMobs_AllClassic', 'Classic Baby Mobs (All Classic)')):
+    for simple, folder, name, mcpack in (
+            (False, 'ClassicBabyMobs', 'Classic Baby Mobs', 'Classic-Baby-Mobs.mcpack'),
+            (True, 'ClassicBabyMobs_AllClassic', 'Classic Baby Mobs (All Classic)', 'Classic-Baby-Mobs-All-Classic.mcpack')):
         out = os.path.join(OUT_ROOT, folder)
         shutil.rmtree(out, ignore_errors=True)
         os.makedirs(out)
@@ -518,6 +546,7 @@ if __name__ == '__main__':
         with open(os.path.join(out, 'manifest.json'), 'w') as f:
             json.dump(manifest(simple, name, ids[key]['header'], ids[key]['module'], '1.0.0'), f, indent=2)
         shutil.copy(os.path.join(HERE, 'pack_icon.png'), os.path.join(out, 'pack_icon.png'))
+        package(out, os.path.join(OUT_ROOT, mcpack))
         print(f'{folder}: {len(MOBS)} entities, {len(b.copied_rc)} render controllers, '
               f'{len(b.copied_ac)} animation controllers, {len(b.copied_anim)} animations, '
               f'{len(b.copied_geo)} geometries, {len(b.copied_textures)} textures copied')

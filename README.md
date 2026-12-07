@@ -14,6 +14,10 @@ The easiest way needs no setup on your computer:
 
 To build locally instead, install JDK 25 and run `./gradlew build` (on Windows, `gradlew.bat build`). The jar appears in `build/libs/`.
 
+## Bedrock Edition
+
+The `bedrock-tools/` folder builds the Bedrock resource packs (`.mcpack`). GitHub builds them on every push: download **classic-baby-mobs-bedrock** from the run's *Artifacts*. To build them yourself, run `python3 bedrock-tools/build.py` (needs Python 3 and git). Store text: `bedrock-tools/CURSEFORGE.md`. Details: `bedrock-tools/README.md`.
+
 ## How it works
 
 - `ClassicBabies` maps each entity type to its classic baby model, built from the 1.21.11 meshes in `model/ClassicMeshes`.
