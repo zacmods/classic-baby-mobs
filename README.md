@@ -1,4 +1,4 @@
-# Classic Baby Mobs (Fabric, Minecraft Java 26.3)
+# Classic Baby Mobs (Fabric, Minecraft Java 26.4)
 
 By ZacMods.
 
@@ -10,7 +10,7 @@ The easiest way needs no setup on your computer:
 
 1. Create a new repository on GitHub and upload the contents of this folder, including the hidden `.github` folder.
 2. Open the repository's **Actions** tab. The `build` workflow runs automatically. If it doesn't, choose it and click **Run workflow**.
-3. When it finishes, open the run and download **classic-baby-mobs** under *Artifacts*. Inside is `classic-baby-mobs-1.0.0+26.3.jar`, the file you upload to CurseForge.
+3. When it finishes, open the run and download **classic-baby-mobs** under *Artifacts*. Inside is `classic-baby-mobs-1.0.0+26.4.jar`, the file you upload to CurseForge.
 
 To build locally instead, install JDK 25 and run `./gradlew build` (on Windows, `gradlew.bat build`). The jar appears in `build/libs/`.
 
