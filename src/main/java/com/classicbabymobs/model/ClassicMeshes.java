@@ -3,7 +3,6 @@ package com.classicbabymobs.model;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.UnaryOperator;
-import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.animal.armadillo.AdultArmadilloModel;
 import net.minecraft.client.model.animal.bee.AdultBeeModel;
@@ -54,22 +53,22 @@ public final class ClassicMeshes {
     }
 
     // ---- 1.21.11 baby transformers (values copied from that version) ----
-    public static final MeshTransformer HUMANOID = new BabyModelTransform(true, 16.0f, 0.0f, 2.0f, 2.0f, 24.0f, Set.of("head"));
-    public static final MeshTransformer COW = new BabyModelTransform(false, 8.0f, 6.0f, Set.of("head"));
-    public static final MeshTransformer PIG = new BabyModelTransform(false, 4.0f, 4.0f, Set.of("head"));
-    public static final MeshTransformer SHEEP = new BabyModelTransform(false, 8.0f, 4.0f, 2.0f, 2.0f, 24.0f, Set.of("head"));
-    public static final MeshTransformer CHICKEN = new BabyModelTransform(false, 5.0f, 2.0f, 2.0f, 1.99f, 24.0f, Set.of("head", "beak", "red_thing"));
-    public static final MeshTransformer FELINE = new BabyModelTransform(true, 10.0f, 4.0f, Set.of("head"));
+    public static final MeshTransformer HUMANOID = new ClassicBabyTransform(true, 16.0f, 0.0f, 2.0f, 2.0f, 24.0f, Set.of("head"));
+    public static final MeshTransformer COW = new ClassicBabyTransform(false, 8.0f, 6.0f, Set.of("head"));
+    public static final MeshTransformer PIG = new ClassicBabyTransform(false, 4.0f, 4.0f, Set.of("head"));
+    public static final MeshTransformer SHEEP = new ClassicBabyTransform(false, 8.0f, 4.0f, 2.0f, 2.0f, 24.0f, Set.of("head"));
+    public static final MeshTransformer CHICKEN = new ClassicBabyTransform(false, 5.0f, 2.0f, 2.0f, 1.99f, 24.0f, Set.of("head", "beak", "red_thing"));
+    public static final MeshTransformer FELINE = new ClassicBabyTransform(true, 10.0f, 4.0f, Set.of("head"));
     public static final MeshTransformer CAT_SCALE = MeshTransformer.scaling(0.8f);
-    public static final MeshTransformer FOX = new BabyModelTransform(true, 8.0f, 3.35f, Set.of("head"));
-    public static final MeshTransformer WOLF = new BabyModelTransform(Set.of("head"));
-    public static final MeshTransformer GOAT = new BabyModelTransform(true, 19.0f, 1.0f, 2.5f, 2.0f, 24.0f, Set.of("head"));
-    public static final MeshTransformer PANDA = new BabyModelTransform(true, 23.0f, 4.8f, 2.7f, 3.0f, 49.0f, Set.of("head"));
-    public static final MeshTransformer POLAR_BEAR = new BabyModelTransform(true, 16.0f, 4.0f, 2.25f, 2.0f, 24.0f, Set.of("head"));
-    public static final MeshTransformer TURTLE = new BabyModelTransform(true, 120.0f, 0.0f, 9.0f, 6.0f, 120.0f, Set.of("head"));
-    public static final MeshTransformer RABBIT = new BabyModelTransform(true, 22.0f, 2.0f, 2.65f, 2.5f, 36.0f, Set.of("head", "left_ear", "right_ear", "nose"));
-    public static final MeshTransformer HOGLIN = new BabyModelTransform(true, 8.0f, 6.0f, 1.9f, 2.0f, 24.0f, Set.of("head"));
-    public static final MeshTransformer EQUINE = new BabyModelTransform(true, 16.2f, 1.36f, 2.7272f, 2.0f, 20.0f, Set.of("head_parts"));
+    public static final MeshTransformer FOX = new ClassicBabyTransform(true, 8.0f, 3.35f, Set.of("head"));
+    public static final MeshTransformer WOLF = new ClassicBabyTransform(Set.of("head"));
+    public static final MeshTransformer GOAT = new ClassicBabyTransform(true, 19.0f, 1.0f, 2.5f, 2.0f, 24.0f, Set.of("head"));
+    public static final MeshTransformer PANDA = new ClassicBabyTransform(true, 23.0f, 4.8f, 2.7f, 3.0f, 49.0f, Set.of("head"));
+    public static final MeshTransformer POLAR_BEAR = new ClassicBabyTransform(true, 16.0f, 4.0f, 2.25f, 2.0f, 24.0f, Set.of("head"));
+    public static final MeshTransformer TURTLE = new ClassicBabyTransform(true, 120.0f, 0.0f, 9.0f, 6.0f, 120.0f, Set.of("head"));
+    public static final MeshTransformer RABBIT = new ClassicBabyTransform(true, 22.0f, 2.0f, 2.65f, 2.5f, 36.0f, Set.of("head", "left_ear", "right_ear", "nose"));
+    public static final MeshTransformer HOGLIN = new ClassicBabyTransform(true, 8.0f, 6.0f, 1.9f, 2.0f, 24.0f, Set.of("head"));
+    public static final MeshTransformer EQUINE = new ClassicBabyTransform(true, 16.2f, 1.36f, 2.7272f, 2.0f, 20.0f, Set.of("head_parts"));
     public static final MeshTransformer LLAMA = ClassicMeshes::llamaToBaby;
     public static final MeshTransformer HALF = MeshTransformer.scaling(0.5f);
     public static final MeshTransformer ARMADILLO = MeshTransformer.scaling(0.6f);
@@ -363,11 +362,20 @@ public final class ClassicMeshes {
     }
 
     public static LayerDefinition drowned() {
-        return DrownedModel.createBodyLayer(CubeDeformation.NONE).apply(HUMANOID);
+        return drownedMesh(CubeDeformation.NONE).apply(HUMANOID);
     }
 
     public static LayerDefinition drownedOuter() {
-        return DrownedModel.createBodyLayer(new CubeDeformation(0.25f)).apply(HUMANOID);
+        return drownedMesh(new CubeDeformation(0.25f)).apply(HUMANOID);
+    }
+
+    /** 1.21.11's DrownedModel.createBodyLayer (26.4 no longer has it): a humanoid with its own left arm and leg. */
+    private static LayerDefinition drownedMesh(CubeDeformation deformation) {
+        MeshDefinition mesh = HumanoidModel.createMesh(deformation, 0.0f);
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(32, 48).addBox(-1.0f, -2.0f, -2.0f, 4.0f, 12.0f, 4.0f, deformation), PartPose.offset(5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 48).addBox(-2.0f, 0.0f, -2.0f, 4.0f, 12.0f, 4.0f, deformation), PartPose.offset(1.9f, 12.0f, 0.0f));
+        return LayerDefinition.create(mesh, 64, 64);
     }
 
     public static LayerDefinition zombieVillager() {

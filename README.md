@@ -1,4 +1,4 @@
-# Classic Baby Mobs (Fabric, Minecraft Java 26.3)
+# Classic Baby Mobs (Fabric, Minecraft Java 26.4)
 
 By ZacMods.
 
@@ -10,7 +10,7 @@ The easiest way needs no setup on your computer:
 
 1. Create a new repository on GitHub and upload the contents of this folder, including the hidden `.github` folder.
 2. Open the repository's **Actions** tab. The `build` workflow runs automatically. If it doesn't, choose it and click **Run workflow**.
-3. When it finishes, open the run and download **classic-baby-mobs** under *Artifacts*. Inside is `classic-baby-mobs-1.0.0+26.3.jar`, the file you upload to CurseForge.
+3. When it finishes, open the run and download **classic-baby-mobs** under *Artifacts*. Inside is `classic-baby-mobs-1.0.0+26.4.jar`, the file you upload to CurseForge.
 
 To build locally instead, install JDK 25 and run `./gradlew build` (on Windows, `gradlew.bat build`). The jar appears in `build/libs/`.
 
@@ -25,3 +25,16 @@ To build locally instead, install JDK 25 and run `./gradlew build` (on Windows, 
 ## Credits and license
 
 Code: MIT, © 2026 ZacMods (see `LICENSE`). Model geometry values come from Minecraft 1.21.11. The bundled rabbit textures in `assets/classic_baby_mobs/textures/entity/rabbit` are Mojang's original 1.21.11 textures. They are needed because Tiny Takeover also replaced the adult rabbit. Minecraft assets belong to Mojang Studios / Microsoft. Not an official Minecraft product.
+
+## Minecraft versions
+
+Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name ends in the version it's for.
+
+| Minecraft | Branch | Jar name ends in |
+|---|---|---|
+| 26.4 | `main` | `+26.4.jar` |
+| 26.3 | `26.3` | `+26.3.jar` |
+
+To build the 26.3 version, run the build on the `26.3` branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
+
+When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge/Modrinth.
