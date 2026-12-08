@@ -25,7 +25,7 @@ Chicken, Cow, Mooshroom, Pig, Sheep, Goat, Rabbit, Horse, Donkey, Mule, Skeleton
 
 ## Requirements
 
-- Minecraft Java Edition **26.3**
+- Minecraft Java Edition **26.4**
 - Fabric Loader 0.20.1+
 - [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)
 - [Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu) (optional)

@@ -35,7 +35,7 @@ public class ClassicEquineModel<S extends EquineRenderState> extends EntityModel
     @Override
     public void setupAnim(S state) {
         super.setupAnim(state);
-        float clampedYRot = Mth.clamp(state.yRot, -20.0f, 20.0f);
+        float clampedYRot = Math.clamp(state.yRot, -20.0f, 20.0f);
         float headRotXRad = state.xRot * ((float) Math.PI / 180.0f);
         float animationSpeed = state.walkAnimationSpeed;
         float animationPos = state.walkAnimationPos;
