@@ -75,6 +75,8 @@ ENGINE_VERSION = '1.26.60'
 # the "baby" key must point at the model that is actually drawn for classic babies.
 HELD_ITEM_FILES = {'zombie', 'husk', 'drowned', 'piglin', 'zombie_pigman', 'zombie_villager_v2'}
 SUFFIX = '.cbm_classic'
+# Bump on every build sent out for testing, or Minecraft may keep its cached copy.
+PACK_VERSION = '1.0.1'
 
 # (entity file, setting id, label shown in the settings screen, group)
 MOBS = [
@@ -360,19 +362,22 @@ class Builder:
         # legacy description-level animation_controllers lists become regular animate entries
         # The engine only runs the legacy description-level "animation_controllers" list when the entity
         # has no scripts.animate (e.g. the old cat); otherwise that list is ignored.
+        # Their names often match an animation's name (the old wolf has an animation "wolf_sitting" and a
+        # controller "wolf_sitting" that plays it only while sitting), so they get keys of their own
+        # ("cac_..."); sharing a key let the animation win and play all the time.
         old_legacy = []
         old_uses_legacy = 'animate' not in od.get('scripts', {})
         for entry in (od.get('animation_controllers', []) if old_uses_legacy else []):
             (n, acid), = entry.items()
-            old_anims.setdefault(n, acid)
-            anim_keys.setdefault(n, 'cbm_' + n)
-            old_legacy.append(n)
+            old_legacy.append(('cac_' + n, acid))
         md.setdefault('animations', {})
         for k, aid in old_anims.items():
             if aid.startswith('controller.animation.'):
                 md['animations'][anim_keys[k]] = self.use_old_ac(aid, anim_keys)
             else:
                 md['animations'][anim_keys[k]] = self.use_old_anim(aid)
+        for key, acid in old_legacy:
+            md['animations'][key] = self.use_old_ac(acid, anim_keys)
 
         new_legacy = []
         new_uses_legacy = 'animate' not in nd.get('scripts', {})
@@ -419,7 +424,7 @@ class Builder:
             else:
                 (n, c), = e.items()
                 animate.append({anim_keys.get(n, n): f'({K}) * ({c})'})
-        animate += [{anim_keys[n]: K} for n in old_legacy]
+        animate += [{key: K} for key, _ in old_legacy]
         ms['animate'] = animate
 
         old_scale = os_.get('scale', '1.0')
@@ -544,7 +549,7 @@ if __name__ == '__main__':
         b.write_shared()
         key = 'simple' if simple else 'settings'
         with open(os.path.join(out, 'manifest.json'), 'w') as f:
-            json.dump(manifest(simple, name, ids[key]['header'], ids[key]['module'], '1.0.0'), f, indent=2)
+            json.dump(manifest(simple, name, ids[key]['header'], ids[key]['module'], PACK_VERSION), f, indent=2)
         shutil.copy(os.path.join(HERE, 'pack_icon.png'), os.path.join(out, 'pack_icon.png'))
         package(out, os.path.join(OUT_ROOT, mcpack))
         print(f'{folder}: {len(MOBS)} entities, {len(b.copied_rc)} render controllers, '
