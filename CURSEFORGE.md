@@ -19,7 +19,7 @@ Chicken, Cow, Mooshroom, Pig, Sheep, Goat, Rabbit, Horse, Donkey, Mule, Skeleton
 
 ## Opening the menu
 
-- From the title screen or pause menu: Mods → Classic Baby Mobs → Config.
+- From the title screen: Mods → Classic Baby Mobs → Config.
 - Or bind a key: Options → Controls → Key Binds → *Classic Baby Mobs* → "Open Classic Baby Mobs menu" (unbound by default).
 - Settings are saved in `config/classic_baby_mobs.json`.
 
