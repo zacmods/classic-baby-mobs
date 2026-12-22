@@ -19,16 +19,14 @@ Chicken, Cow, Mooshroom, Pig, Sheep, Goat, Rabbit, Horse, Donkey, Mule, Skeleton
 
 ## Opening the menu
 
-- With **[Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu)** installed: Mods → Classic Baby Mobs → Configure.
+- From the title screen or pause menu: Mods → Classic Baby Mobs → Config.
 - Or bind a key: Options → Controls → Key Binds → *Classic Baby Mobs* → "Open Classic Baby Mobs menu" (unbound by default).
 - Settings are saved in `config/classic_baby_mobs.json`.
 
 ## Requirements
 
 - Minecraft Java Edition **26.3**
-- Fabric Loader 0.20.1+
-- [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)
-- [Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu) (optional)
+- [NeoForge](https://neoforged.net/) for that Minecraft version
 
 ## Notes
 

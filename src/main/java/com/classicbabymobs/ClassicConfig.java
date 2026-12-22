@@ -13,7 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.EnumMap;
 import java.util.Map;
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.loading.FMLPaths;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,7 +24,7 @@ import org.slf4j.LoggerFactory;
 public final class ClassicConfig {
     private static final Logger LOGGER = LoggerFactory.getLogger("Classic Baby Mobs");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("classic_baby_mobs.json");
+    private static final Path FILE = FMLPaths.CONFIGDIR.get().resolve("classic_baby_mobs.json");
 
     private static boolean enabled = true;
     private static final Map<BabyMob, Boolean> CLASSIC = new EnumMap<>(BabyMob.class);
