@@ -25,3 +25,16 @@ To build locally instead, install JDK 25 and run `./gradlew build` (on Windows, 
 ## Credits and license
 
 Code: MIT, © 2026 ZacMods (see `LICENSE`). Model geometry values come from Minecraft 1.21.11. The bundled rabbit textures in `assets/classic_baby_mobs/textures/entity/rabbit` are Mojang's original 1.21.11 textures. They are needed because Tiny Takeover also replaced the adult rabbit. Minecraft assets belong to Mojang Studios / Microsoft. Not an official Minecraft product.
+
+## Minecraft versions
+
+Each jar works with one Minecraft version (and that version's hotfixes, like 26.1.2). The jar name ends in the version it's for.
+
+| Minecraft | Branch | Jar name ends in |
+|---|---|---|
+| 26.4 | `main` | `+26.4.jar` |
+| 26.3 | `26.3` | `+26.3.jar` |
+| 26.2 | `26.2` | `+26.2.jar` |
+| 26.1, 26.1.1, 26.1.2 | `26.1` | `+26.1.jar` |
+
+To build an older version, run the build on its branch (Actions tab → pick the branch), or check the branch out and run `./gradlew build`.
