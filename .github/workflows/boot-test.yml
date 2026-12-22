@@ -87,4 +87,8 @@ jobs:
           if grep -qE 'InvalidInjectionException|InvalidMixinException|MixinApplyError|MixinTransformerError|Mixin apply.*failed|Minecraft Crash Report' client.log; then echo "Mixin error or crash"; exit 1; fi
           [ "$ALIVE" = 1 ] || { echo "Client exited on its own"; tail -80 client.log; exit 1; }
           if grep -E '/(ERROR|WARN)\]' client.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing"; then echo "The game reported a problem with ${MOD_ID}'s assets"; exit 1; fi
+          # A clean log could also mean the mixins were never loaded. NeoForge's debug log records each
+          # class Mixin patches, so require the main renderer mixin to show up there.
+          if ! grep -q 'LivingEntityRendererMixin' run/logs/debug.log 2>/dev/null; then echo "No sign in run/logs/debug.log that ${MOD_ID}'s mixins were applied"; grep -iE 'classic_baby_mobs' run/logs/debug.log | head -20 || true; exit 1; fi
+          grep -E 'Mixing .* from classic_baby_mobs' run/logs/debug.log | head -20 || true
           echo "Client loaded cleanly with $MOD_ID"
