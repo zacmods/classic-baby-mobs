@@ -1,42 +1,35 @@
-# Classic Baby Mobs (Fabric, Minecraft Java 26.4)
+# Classic Baby Mobs (NeoForge, Minecraft Java 26.4)
 
 By ZacMods.
 
-Client-side Fabric mod that restores the pre-Tiny Takeover (1.21.11) look of baby mobs, chosen per mob in an options screen. See `CURSEFORGE.md` for the user-facing description.
+This is the NeoForge version. Client-side mod that restores the pre-Tiny Takeover (1.21.11) look of baby mobs, chosen per mob in an options screen. See `CURSEFORGE.md` for the user-facing description.
 
 ## Building the jar
 
-The easiest way needs no setup on your computer:
+1. Open the repository's **Actions** tab, choose the `build` workflow, and run it on this branch (it also runs on every push).
+2. When it finishes, open the run and download **classic-baby-mobs-neoforge** under *Artifacts*. Inside is `classic-baby-mobs-neoforge-1.0.0+26.4.jar`, the file you upload to CurseForge.
 
-1. Create a new repository on GitHub and upload the contents of this folder, including the hidden `.github` folder.
-2. Open the repository's **Actions** tab. The `build` workflow runs automatically. If it doesn't, choose it and click **Run workflow**.
-3. When it finishes, open the run and download **classic-baby-mobs** under *Artifacts*. Inside is `classic-baby-mobs-1.0.0+26.4.jar`, the file you upload to CurseForge.
-
-To build locally instead, install JDK 25 and run `./gradlew build` (on Windows, `gradlew.bat build`). The jar appears in `build/libs/`.
+To build locally instead, install JDK 25 and run `./gradlew build` (on Windows, `gradlew.bat build`). The jar appears in `build/libs/`. `./gradlew runClient` starts the game with the mod.
 
 ## How it works
 
+The rendering code and mixins are the same as in the Fabric version; only the loader layer differs.
+
+- `ClassicBabyMobs` is the NeoForge client entry point. It registers the key binding and the Config button in NeoForge's mod list.
 - `ClassicBabies` maps each entity type to its classic baby model, built from the 1.21.11 meshes in `model/ClassicMeshes`.
 - `LivingEntityRendererMixin` swaps the model in while a classic baby is drawn, looks up the texture as if the mob were an adult, and tells certain render layers to use classic layer models.
 - Small mixins handle layers with their own baby models (wool, undercoat, collars, llama blankets, drowned outer layer, armor, villager outfits), held-item placement, and the cat and wolf textures.
-- `ClassicConfigScreen` is the options screen. It is built from vanilla option widgets and opens from Mod Menu or a key binding.
-- `src/main/java/com/terraformersmc/modmenu/api` is a compile-only copy of the two Mod Menu interfaces used. It is excluded from the jar.
+- `ClassicConfigScreen` is the options screen, built from vanilla option widgets.
 
 ## Credits and license
 
 Code: MIT, © 2026 ZacMods (see `LICENSE`). Model geometry values come from Minecraft 1.21.11. The bundled rabbit textures in `assets/classic_baby_mobs/textures/entity/rabbit` are Mojang's original 1.21.11 textures. They are needed because Tiny Takeover also replaced the adult rabbit. Minecraft assets belong to Mojang Studios / Microsoft. Not an official Minecraft product.
 
-## Minecraft versions
+## Versions
 
-Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name ends in the version it's for.
-
-| Minecraft | Branch | Jar name ends in |
+| Minecraft | Fabric branch | NeoForge branch |
 |---|---|---|
-| 26.4 | `main` | `+26.4.jar` |
-| 26.3 | `26.3` | `+26.3.jar` |
-| 26.2 | `26.2` | `+26.2.jar` |
-| 26.1, 26.1.1, 26.1.2 | `26.1` | `+26.1.jar` |
-
-To build an older version, run the build on its branch (Actions tab → pick the branch), or check the branch out and run `./gradlew build`.
-
-When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge.
+| 26.4 | `main` | `neoforge` |
+| 26.3 | `26.3` | `neoforge-26.3` |
+| 26.2 | `26.2` | `neoforge-26.2` |
+| 26.1 | `26.1` | `neoforge-26.1` (needs 26.1.2) |
