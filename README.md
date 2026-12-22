@@ -30,13 +30,17 @@ Code: MIT, © 2026 ZacMods (see `LICENSE`). Model geometry values come from Mine
 
 Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name ends in the version it's for.
 
-| Minecraft | Branch | Jar name ends in |
+| Minecraft | Fabric branch | NeoForge branch |
 |---|---|---|
-| 26.4 | `main` | `+26.4.jar` |
-| 26.3 | `26.3` | `+26.3.jar` |
-| 26.2 | `26.2` | `+26.2.jar` |
-| 26.1, 26.1.1, 26.1.2 | `26.1` | `+26.1.jar` |
+| 26.4 | `main` | `neoforge` (NeoForge 26.4 is still in beta) |
+| 26.3 | `26.3` | `neoforge-26.3` |
+| 26.2 | `26.2` | `neoforge-26.2` |
+| 26.1 | `26.1` (26.1, 26.1.1, 26.1.2) | `neoforge-26.1` (26.1.2 only) |
 
-To build an older version, run the build on its branch (Actions tab → pick the branch), or check the branch out and run `./gradlew build`.
+Fabric jars are named `classic-baby-mobs-1.0.0+<version>.jar`; NeoForge jars are named `classic-baby-mobs-neoforge-1.0.0+<version>.jar`.
 
-When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge.
+The NeoForge branches share all the rendering code and mixins with the Fabric branch for the same version; only the loader layer (entry point, key binding, config folder, mod list button, Gradle setup) differs. A fix to the shared code should be copied to both.
+
+To build any version other than Fabric 26.4, run the build on its branch (Actions tab → pick the branch), or check the branch out and run `./gradlew build`.
+
+When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Do the same for NeoForge: copy `neoforge` to `neoforge-26.4`, then update `neoforge`. Players on older versions can keep using the older files on CurseForge.
