@@ -8,7 +8,6 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.VillagerProfessionLayer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -55,10 +54,10 @@ public abstract class VillagerProfessionLayerMixin {
     )
     private EntityModel<?> classicBabyMobs$classicNoHatModel(EntityModel<?> original) {
         EntityType<?> type = this.classicBabyMobs$classicType;
-        if (type == EntityTypes.VILLAGER) {
+        if (type == EntityType.VILLAGER) {
             return ClassicBabies.VILLAGER_NO_HAT.get();
         }
-        if (type == EntityTypes.ZOMBIE_VILLAGER) {
+        if (type == EntityType.ZOMBIE_VILLAGER) {
             return ClassicBabies.ZOMBIE_VILLAGER_NO_HAT.get();
         }
         return original;

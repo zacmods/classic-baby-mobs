@@ -50,7 +50,6 @@ import net.minecraft.client.renderer.entity.state.PigRenderState;
 import net.minecraft.client.renderer.entity.state.RabbitRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.chicken.ChickenVariant;
 import net.minecraft.world.entity.animal.cow.CowVariant;
 import net.minecraft.world.entity.animal.pig.PigVariant;
@@ -159,12 +158,12 @@ public final class ClassicBabies {
 
     /** Classic baby armor for the entity whose layer is being drawn, or null to keep vanilla's. */
     public static @Nullable ArmorModelSet<?> armorFor(@Nullable EntityType<?> type) {
-        if (type == EntityTypes.ZOMBIE) return ZOMBIE_ARMOR.get();
-        if (type == EntityTypes.HUSK) return HUSK_ARMOR.get();
-        if (type == EntityTypes.DROWNED) return DROWNED_ARMOR.get();
-        if (type == EntityTypes.ZOMBIE_VILLAGER) return ZOMBIE_VILLAGER_ARMOR.get();
-        if (type == EntityTypes.PIGLIN) return PIGLIN_ARMOR.get();
-        if (type == EntityTypes.ZOMBIFIED_PIGLIN) return ZOMBIFIED_PIGLIN_ARMOR.get();
+        if (type == EntityType.ZOMBIE) return ZOMBIE_ARMOR.get();
+        if (type == EntityType.HUSK) return HUSK_ARMOR.get();
+        if (type == EntityType.DROWNED) return DROWNED_ARMOR.get();
+        if (type == EntityType.ZOMBIE_VILLAGER) return ZOMBIE_VILLAGER_ARMOR.get();
+        if (type == EntityType.PIGLIN) return PIGLIN_ARMOR.get();
+        if (type == EntityType.ZOMBIFIED_PIGLIN) return ZOMBIFIED_PIGLIN_ARMOR.get();
         return null;
     }
 
@@ -199,7 +198,7 @@ public final class ClassicBabies {
         Supplier<CowModel> cow = lazy(() -> new CowModel(ClassicMeshes.cow().bakeRoot()));
         Supplier<CowModel> warmCow = lazy(() -> new WarmCowModel(ClassicMeshes.warmCow().bakeRoot()));
         Supplier<CowModel> coldCow = lazy(() -> new ColdCowModel(ClassicMeshes.coldCow().bakeRoot()));
-        HANDLERS.put(EntityTypes.COW, new Handler(BabyMob.COW, state -> {
+        HANDLERS.put(EntityType.COW, new Handler(BabyMob.COW, state -> {
             CowVariant variant = state instanceof CowRenderState cowState ? cowState.variant : null;
             if (variant == null) {
                 return null;
@@ -210,11 +209,11 @@ public final class ClassicBabies {
                 default -> cow.get();
             };
         }, null));
-        simple(EntityTypes.MOOSHROOM, BabyMob.MOOSHROOM, () -> new CowModel(ClassicMeshes.cow().bakeRoot()));
+        simple(EntityType.MOOSHROOM, BabyMob.MOOSHROOM, () -> new CowModel(ClassicMeshes.cow().bakeRoot()));
 
         Supplier<PigModel> pig = lazy(() -> new PigModel(ClassicMeshes.pig().bakeRoot()));
         Supplier<PigModel> coldPig = lazy(() -> new ColdPigModel(ClassicMeshes.coldPig().bakeRoot()));
-        HANDLERS.put(EntityTypes.PIG, new Handler(BabyMob.PIG, state -> {
+        HANDLERS.put(EntityType.PIG, new Handler(BabyMob.PIG, state -> {
             PigVariant variant = state instanceof PigRenderState pigState ? pigState.variant : null;
             if (variant == null) {
                 return null;
@@ -224,7 +223,7 @@ public final class ClassicBabies {
 
         Supplier<AdultChickenModel> chicken = lazy(() -> new AdultChickenModel(ClassicMeshes.chicken().bakeRoot()));
         Supplier<AdultChickenModel> coldChicken = lazy(() -> new ColdChickenModel(ClassicMeshes.coldChicken().bakeRoot()));
-        HANDLERS.put(EntityTypes.CHICKEN, new Handler(BabyMob.CHICKEN, state -> {
+        HANDLERS.put(EntityType.CHICKEN, new Handler(BabyMob.CHICKEN, state -> {
             ChickenVariant variant = state instanceof ChickenRenderState chickenState ? chickenState.variant : null;
             if (variant == null) {
                 return null;
@@ -232,55 +231,55 @@ public final class ClassicBabies {
             return variant.modelAndTexture().model() == ChickenVariant.ModelType.COLD ? coldChicken.get() : chicken.get();
         }, null));
 
-        simple(EntityTypes.SHEEP, BabyMob.SHEEP, () -> new SheepModel(ClassicMeshes.sheep().bakeRoot()));
-        simple(EntityTypes.GOAT, BabyMob.GOAT, () -> new GoatModel(ClassicMeshes.goat().bakeRoot()));
+        simple(EntityType.SHEEP, BabyMob.SHEEP, () -> new SheepModel(ClassicMeshes.sheep().bakeRoot()));
+        simple(EntityType.GOAT, BabyMob.GOAT, () -> new GoatModel(ClassicMeshes.goat().bakeRoot()));
 
         Supplier<ClassicRabbitModel> rabbit = lazy(() -> new ClassicRabbitModel(ClassicMeshes.rabbit().bakeRoot()));
-        HANDLERS.put(EntityTypes.RABBIT, new Handler(BabyMob.RABBIT, state -> rabbit.get(), ClassicBabies::rabbitTexture));
+        HANDLERS.put(EntityType.RABBIT, new Handler(BabyMob.RABBIT, state -> rabbit.get(), ClassicBabies::rabbitTexture));
 
         // Mounts ------------------------------------------------------------------
-        simple(EntityTypes.HORSE, BabyMob.HORSE, () -> new ClassicEquineModel<>(ClassicMeshes.horse().bakeRoot()));
-        simple(EntityTypes.SKELETON_HORSE, BabyMob.SKELETON_HORSE, () -> new ClassicEquineModel<>(ClassicMeshes.undeadHorse().bakeRoot()));
-        simple(EntityTypes.ZOMBIE_HORSE, BabyMob.ZOMBIE_HORSE, () -> new ClassicEquineModel<>(ClassicMeshes.undeadHorse().bakeRoot()));
-        simple(EntityTypes.DONKEY, BabyMob.DONKEY, () -> new ClassicDonkeyModel(ClassicMeshes.donkey(0.87f).bakeRoot()));
-        simple(EntityTypes.MULE, BabyMob.MULE, () -> new ClassicDonkeyModel(ClassicMeshes.donkey(0.92f).bakeRoot()));
-        simple(EntityTypes.CAMEL, BabyMob.CAMEL, () -> new AdultCamelModel(ClassicMeshes.camel().bakeRoot()));
-        simple(EntityTypes.LLAMA, BabyMob.LLAMA, () -> new LlamaModel(ClassicMeshes.llama().bakeRoot()));
-        simple(EntityTypes.TRADER_LLAMA, BabyMob.TRADER_LLAMA, () -> new LlamaModel(ClassicMeshes.llama().bakeRoot()));
-        simple(EntityTypes.STRIDER, BabyMob.STRIDER, () -> new AdultStriderModel(ClassicMeshes.strider().bakeRoot()));
+        simple(EntityType.HORSE, BabyMob.HORSE, () -> new ClassicEquineModel<>(ClassicMeshes.horse().bakeRoot()));
+        simple(EntityType.SKELETON_HORSE, BabyMob.SKELETON_HORSE, () -> new ClassicEquineModel<>(ClassicMeshes.undeadHorse().bakeRoot()));
+        simple(EntityType.ZOMBIE_HORSE, BabyMob.ZOMBIE_HORSE, () -> new ClassicEquineModel<>(ClassicMeshes.undeadHorse().bakeRoot()));
+        simple(EntityType.DONKEY, BabyMob.DONKEY, () -> new ClassicDonkeyModel(ClassicMeshes.donkey(0.87f).bakeRoot()));
+        simple(EntityType.MULE, BabyMob.MULE, () -> new ClassicDonkeyModel(ClassicMeshes.donkey(0.92f).bakeRoot()));
+        simple(EntityType.CAMEL, BabyMob.CAMEL, () -> new AdultCamelModel(ClassicMeshes.camel().bakeRoot()));
+        simple(EntityType.LLAMA, BabyMob.LLAMA, () -> new LlamaModel(ClassicMeshes.llama().bakeRoot()));
+        simple(EntityType.TRADER_LLAMA, BabyMob.TRADER_LLAMA, () -> new LlamaModel(ClassicMeshes.llama().bakeRoot()));
+        simple(EntityType.STRIDER, BabyMob.STRIDER, () -> new AdultStriderModel(ClassicMeshes.strider().bakeRoot()));
 
         // Pets --------------------------------------------------------------------
-        simple(EntityTypes.CAT, BabyMob.CAT, () -> new ClassicCatModel(ClassicMeshes.cat().bakeRoot()));
-        simple(EntityTypes.OCELOT, BabyMob.OCELOT, () -> new ClassicOcelotModel(ClassicMeshes.ocelot().bakeRoot()));
-        simple(EntityTypes.WOLF, BabyMob.WOLF, () -> new ClassicWolfModel(ClassicMeshes.wolf().bakeRoot()));
-        simple(EntityTypes.FOX, BabyMob.FOX, () -> new ClassicFoxModel(ClassicMeshes.fox().bakeRoot()));
+        simple(EntityType.CAT, BabyMob.CAT, () -> new ClassicCatModel(ClassicMeshes.cat().bakeRoot()));
+        simple(EntityType.OCELOT, BabyMob.OCELOT, () -> new ClassicOcelotModel(ClassicMeshes.ocelot().bakeRoot()));
+        simple(EntityType.WOLF, BabyMob.WOLF, () -> new ClassicWolfModel(ClassicMeshes.wolf().bakeRoot()));
+        simple(EntityType.FOX, BabyMob.FOX, () -> new ClassicFoxModel(ClassicMeshes.fox().bakeRoot()));
 
         // Wild animals ------------------------------------------------------------
-        simple(EntityTypes.ARMADILLO, BabyMob.ARMADILLO, () -> new AdultArmadilloModel(ClassicMeshes.armadillo().bakeRoot()));
-        simple(EntityTypes.BEE, BabyMob.BEE, () -> new AdultBeeModel(ClassicMeshes.bee().bakeRoot()));
-        simple(EntityTypes.PANDA, BabyMob.PANDA, () -> new PandaModel(ClassicMeshes.panda().bakeRoot()));
-        simple(EntityTypes.POLAR_BEAR, BabyMob.POLAR_BEAR, () -> new ClassicPolarBearModel(ClassicMeshes.polarBear().bakeRoot()));
-        simple(EntityTypes.SNIFFER, BabyMob.SNIFFER, () -> new ClassicSnifferModel(ClassicMeshes.sniffer().bakeRoot()));
+        simple(EntityType.ARMADILLO, BabyMob.ARMADILLO, () -> new AdultArmadilloModel(ClassicMeshes.armadillo().bakeRoot()));
+        simple(EntityType.BEE, BabyMob.BEE, () -> new AdultBeeModel(ClassicMeshes.bee().bakeRoot()));
+        simple(EntityType.PANDA, BabyMob.PANDA, () -> new PandaModel(ClassicMeshes.panda().bakeRoot()));
+        simple(EntityType.POLAR_BEAR, BabyMob.POLAR_BEAR, () -> new ClassicPolarBearModel(ClassicMeshes.polarBear().bakeRoot()));
+        simple(EntityType.SNIFFER, BabyMob.SNIFFER, () -> new ClassicSnifferModel(ClassicMeshes.sniffer().bakeRoot()));
 
         // Water mobs --------------------------------------------------------------
-        simple(EntityTypes.AXOLOTL, BabyMob.AXOLOTL, () -> new AdultAxolotlModel(ClassicMeshes.axolotl().bakeRoot()));
-        simple(EntityTypes.DOLPHIN, BabyMob.DOLPHIN, () -> new DolphinModel(ClassicMeshes.dolphin().bakeRoot()));
-        simple(EntityTypes.SQUID, BabyMob.SQUID, () -> new SquidModel(ClassicMeshes.squid().bakeRoot()));
-        simple(EntityTypes.GLOW_SQUID, BabyMob.GLOW_SQUID, () -> new SquidModel(ClassicMeshes.squid().bakeRoot()));
-        simple(EntityTypes.TURTLE, BabyMob.TURTLE, () -> new AdultTurtleModel(ClassicMeshes.turtle().bakeRoot()));
+        simple(EntityType.AXOLOTL, BabyMob.AXOLOTL, () -> new AdultAxolotlModel(ClassicMeshes.axolotl().bakeRoot()));
+        simple(EntityType.DOLPHIN, BabyMob.DOLPHIN, () -> new DolphinModel(ClassicMeshes.dolphin().bakeRoot()));
+        simple(EntityType.SQUID, BabyMob.SQUID, () -> new SquidModel(ClassicMeshes.squid().bakeRoot()));
+        simple(EntityType.GLOW_SQUID, BabyMob.GLOW_SQUID, () -> new SquidModel(ClassicMeshes.squid().bakeRoot()));
+        simple(EntityType.TURTLE, BabyMob.TURTLE, () -> new AdultTurtleModel(ClassicMeshes.turtle().bakeRoot()));
 
         // Nether mobs -------------------------------------------------------------
-        simple(EntityTypes.HOGLIN, BabyMob.HOGLIN, () -> new ClassicHoglinModel(ClassicMeshes.hoglin().bakeRoot()));
-        simple(EntityTypes.ZOGLIN, BabyMob.ZOGLIN, () -> new ClassicHoglinModel(ClassicMeshes.hoglin().bakeRoot()));
-        simple(EntityTypes.PIGLIN, BabyMob.PIGLIN, () -> new AdultPiglinModel(ClassicMeshes.piglin().bakeRoot()));
-        simple(EntityTypes.ZOMBIFIED_PIGLIN, BabyMob.ZOMBIFIED_PIGLIN, () -> new ClassicZombieModels.ZombifiedPiglin(ClassicMeshes.piglin().bakeRoot()));
+        simple(EntityType.HOGLIN, BabyMob.HOGLIN, () -> new ClassicHoglinModel(ClassicMeshes.hoglin().bakeRoot()));
+        simple(EntityType.ZOGLIN, BabyMob.ZOGLIN, () -> new ClassicHoglinModel(ClassicMeshes.hoglin().bakeRoot()));
+        simple(EntityType.PIGLIN, BabyMob.PIGLIN, () -> new AdultPiglinModel(ClassicMeshes.piglin().bakeRoot()));
+        simple(EntityType.ZOMBIFIED_PIGLIN, BabyMob.ZOMBIFIED_PIGLIN, () -> new ClassicZombieModels.ZombifiedPiglin(ClassicMeshes.piglin().bakeRoot()));
 
         // Villagers and zombies ---------------------------------------------------
-        simple(EntityTypes.VILLAGER, BabyMob.VILLAGER, () -> new VillagerModel(ClassicMeshes.villager().bakeRoot()));
-        simple(EntityTypes.ZOMBIE, BabyMob.ZOMBIE, () -> new ClassicZombieModels.Zombie(ClassicMeshes.zombie().bakeRoot()));
-        simple(EntityTypes.HUSK, BabyMob.HUSK, () -> new ClassicZombieModels.Zombie(ClassicMeshes.husk().bakeRoot()));
-        simple(EntityTypes.DROWNED, BabyMob.DROWNED, () -> new ClassicZombieModels.Drowned(ClassicMeshes.drowned().bakeRoot()));
-        simple(EntityTypes.ZOMBIE_VILLAGER, BabyMob.ZOMBIE_VILLAGER, () -> new ClassicZombieModels.ZombieVillager(ClassicMeshes.zombieVillager().bakeRoot()));
+        simple(EntityType.VILLAGER, BabyMob.VILLAGER, () -> new VillagerModel(ClassicMeshes.villager().bakeRoot()));
+        simple(EntityType.ZOMBIE, BabyMob.ZOMBIE, () -> new ClassicZombieModels.Zombie(ClassicMeshes.zombie().bakeRoot()));
+        simple(EntityType.HUSK, BabyMob.HUSK, () -> new ClassicZombieModels.Zombie(ClassicMeshes.husk().bakeRoot()));
+        simple(EntityType.DROWNED, BabyMob.DROWNED, () -> new ClassicZombieModels.Drowned(ClassicMeshes.drowned().bakeRoot()));
+        simple(EntityType.ZOMBIE_VILLAGER, BabyMob.ZOMBIE_VILLAGER, () -> new ClassicZombieModels.ZombieVillager(ClassicMeshes.zombieVillager().bakeRoot()));
     }
 
     // ------------------------------------------------------------------ rabbit textures

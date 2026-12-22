@@ -27,8 +27,8 @@ public class ClassicBabyMobs implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenuKey.consumeClick()) {
-                if (client.gui.screen() == null) {
-                    client.gui.setScreen(new ClassicConfigScreen(null));
+                if (client.screen == null) {
+                    client.setScreen(new ClassicConfigScreen(null));
                 }
             }
         });
