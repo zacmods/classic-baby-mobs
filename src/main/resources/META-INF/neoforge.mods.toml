@@ -7,7 +7,7 @@ modId = "classic_baby_mobs"
 version = "${version}"
 displayName = "Classic Baby Mobs"
 authors = "ZacMods"
-logoFile = "assets/classic_baby_mobs/icon.png"
+iconFile = "assets/classic_baby_mobs/icon.png"
 description = '''
 Brings back the pre-Tiny Takeover look of baby mobs, chosen per mob in an options menu. Client-side only.
 '''
