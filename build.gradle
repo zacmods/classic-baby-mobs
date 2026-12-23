@@ -1,44 +1,54 @@
 plugins {
-	id 'java-library'
-	id 'net.neoforged.moddev' version "${moddev_version}"
+	id 'java'
+	id 'net.minecraftforge.gradle' version "${forgegradle_version}"
 }
 
 version = project.version
 group = project.group
 
 base {
-	archivesName = 'classic-baby-mobs-neoforge'
+	archivesName = 'classic-baby-mobs-forge'
 }
 
-neoForge {
-	version = project.neo_version
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
+minecraft {
 	runs {
-		client {
-			client()
+		configureEach {
+			workingDir = layout.projectDirectory.dir('run')
 		}
-		server {
-			server()
-			programArgument '--nogui'
+		register('client') {
+			// A built jar names its mixin config in the manifest (see jar below); a dev run needs it here.
+			args '--mixin.config', 'classic_baby_mobs.mixins.json'
+		}
+		register('server') {
+			args '--nogui'
 		}
 	}
+}
 
-	mods {
-		classic_baby_mobs {
-			sourceSet(sourceSets.main)
-		}
-	}
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	// Forge brings Mixin and MixinExtras with it.
+	implementation minecraft.dependency("net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}")
 }
 
 processResources {
 	def props = [
 		version: project.version,
 		minecraft_range: project.minecraft_version_range,
-		neo_range: project.neo_version_range
+		forge_range: project.forge_version_range,
+		loader_range: project.forge_version_range
 	]
 	inputs.properties props
 
-	filesMatching('META-INF/neoforge.mods.toml') {
+	filesMatching('META-INF/mods.toml') {
 		expand props
 	}
 }
@@ -48,12 +58,10 @@ tasks.withType(JavaCompile).configureEach {
 	it.options.encoding = 'UTF-8'
 }
 
-java {
-	sourceCompatibility = JavaVersion.VERSION_25
-	targetCompatibility = JavaVersion.VERSION_25
-}
-
 jar {
+	manifest {
+		attributes 'MixinConfigs': 'classic_baby_mobs.mixins.json'
+	}
 	from("LICENSE") {
 		rename { "${it}_classic-baby-mobs" }
 	}
