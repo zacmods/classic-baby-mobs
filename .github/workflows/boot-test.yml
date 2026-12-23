@@ -23,7 +23,7 @@ jobs:
         include:
           - { minecraft: '26.4', forge: '67.0.8' }
           - { minecraft: '26.4.1', forge: '68.0.1' }
-    name: ${{ github.job }} (${{ matrix.minecraft }})
+    name: server (${{ matrix.minecraft }})
     env:
       VERSION_ARGS: -Pminecraft_version=${{ matrix.minecraft }} -Pforge_version=${{ matrix.forge }}
     steps:
@@ -65,7 +65,7 @@ jobs:
         include:
           - { minecraft: '26.4', forge: '67.0.8' }
           - { minecraft: '26.4.1', forge: '68.0.1' }
-    name: ${{ github.job }} (${{ matrix.minecraft }})
+    name: client (${{ matrix.minecraft }})
     env:
       VERSION_ARGS: -Pminecraft_version=${{ matrix.minecraft }} -Pforge_version=${{ matrix.forge }}
     steps:
