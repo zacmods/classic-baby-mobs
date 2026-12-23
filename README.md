@@ -16,6 +16,7 @@ To build locally instead, install JDK 25 and run `./gradlew build` (on Windows, 
 The rendering code and mixins are the same as in the Fabric and NeoForge versions; only the loader layer differs.
 
 - `ClassicBabyMobs` is the Forge client entry point. It registers the key binding and the Config button in Forge's mod list. `mods.toml` marks the mod `clientSideOnly`, so dedicated servers skip it.
+- `pack.mcmeta` is required on Forge: without it Forge doesn't load the mod's assets (lang file, rabbit textures). Its format numbers match Forge's own `pack.mcmeta` for that Minecraft version.
 - The mixin config is named in the jar manifest (`MixinConfigs`), because Forge's `mods.toml` has no mixins entry. Dev runs get it from `--mixin.config` in `build.gradle`.
 - Forge 26.x bundles Sponge Mixin 0.8.7, which knows compatibility levels up to `JAVA_21`, so `classic_baby_mobs.mixins.json` says `JAVA_21` here instead of `JAVA_25`. That is the only change to a shared file.
 - `ClassicBabies` maps each entity type to its classic baby model, built from the 1.21.11 meshes in `model/ClassicMeshes`.
