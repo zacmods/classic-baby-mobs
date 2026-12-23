@@ -89,11 +89,7 @@ jobs:
           chmod +x gradlew
           ./gradlew $VERSION_ARGS classes --console=plain -q
           mkdir -p run
-          # Keep the CI client on the game's own window. options.txt values are quoted strings: Forge reads
-          # preferredGraphicsBackend without the quotes, and an unreadable value means Vulkan is tried first,
-          # which has no device on this virtual display (26.4 skips software Vulkan).
-          mkdir -p run/config
-          printf "earlyWindowControl = false\n" > run/config/fml.toml
+          # options.txt stores strings in quotes; Forge's early window reads preferredGraphicsBackend that way.
           printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:\"opengl\"\npauseOnLostFocus:false\ntutorialStep:none\n" > run/options.txt
           Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
           sleep 2
