@@ -89,11 +89,12 @@ jobs:
           chmod +x gradlew
           ./gradlew $VERSION_ARGS classes --console=plain -q
           mkdir -p run
-          # Forge's early loading window asks for an sRGB-capable OpenGL window, which the software renderer
-          # on this virtual display doesn't offer, and the request carries over to the game's own window.
+          # Keep the CI client on the game's own window. options.txt values are quoted strings: Forge reads
+          # preferredGraphicsBackend without the quotes, and an unreadable value means Vulkan is tried first,
+          # which has no device on this virtual display (26.4 skips software Vulkan).
           mkdir -p run/config
           printf "earlyWindowControl = false\n" > run/config/fml.toml
-          printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:opengl\npauseOnLostFocus:false\ntutorialStep:none\n" > run/options.txt
+          printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:\"opengl\"\npauseOnLostFocus:false\ntutorialStep:none\n" > run/options.txt
           Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
           sleep 2
           (timeout -k 30 900 ./gradlew $VERSION_ARGS runClient --console=plain > client.log 2>&1; echo "BOOT-TEST EXIT $?" >> client.log) &
