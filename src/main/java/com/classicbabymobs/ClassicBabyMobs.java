@@ -5,21 +5,22 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.client.ConfigScreenHandler;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 /**
- * Client entry point (NeoForge): loads the config, registers the "open menu" key (unbound by
- * default), and puts the options screen behind the Config button in NeoForge's mod list.
+ * Client entry point (Forge): loads the config, registers the "open menu" key (unbound by default),
+ * and puts the options screen behind the Config button in Forge's mod list.
+ *
+ * <p>mods.toml marks the mod {@code clientSideOnly}, so a dedicated server never loads this class.
  */
-@Mod(value = ClassicBabies.MOD_ID, dist = Dist.CLIENT)
-public class ClassicBabyMobs {
+@Mod(ClassicBabies.MOD_ID)
+public final class ClassicBabyMobs {
+    // Forge has no category registration event; categories missing from vanilla's sort list are
+    // placed after the vanilla ones in the Controls screen.
     public static final KeyMapping.Category KEY_CATEGORY =
             new KeyMapping.Category(Identifier.fromNamespaceAndPath(ClassicBabies.MOD_ID, "main"));
 
@@ -29,19 +30,19 @@ public class ClassicBabyMobs {
             KEY_CATEGORY
     );
 
-    public ClassicBabyMobs(IEventBus modBus, ModContainer container) {
+    public ClassicBabyMobs(FMLJavaModLoadingContext context) {
         ClassicConfig.load();
-        modBus.addListener(ClassicBabyMobs::registerKeys);
-        NeoForge.EVENT_BUS.addListener(ClassicBabyMobs::onClientTick);
-        container.registerExtensionPoint(IConfigScreenFactory.class, (modContainer, parent) -> new ClassicConfigScreen(parent));
+        RegisterKeyMappingsEvent.BUS.addListener(ClassicBabyMobs::registerKeys);
+        TickEvent.ClientTickEvent.Post.BUS.addListener(ClassicBabyMobs::onClientTick);
+        context.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
+                () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ClassicConfigScreen(parent)));
     }
 
     private static void registerKeys(RegisterKeyMappingsEvent event) {
-        event.registerCategory(KEY_CATEGORY);
         event.register(OPEN_MENU_KEY);
     }
 
-    private static void onClientTick(ClientTickEvent.Post event) {
+    private static void onClientTick(TickEvent.ClientTickEvent.Post event) {
         Minecraft client = Minecraft.getInstance();
         while (OPEN_MENU_KEY.consumeClick()) {
             if (client.screen == null) {

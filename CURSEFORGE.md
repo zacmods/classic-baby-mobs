@@ -25,8 +25,8 @@ Chicken, Cow, Mooshroom, Pig, Sheep, Goat, Rabbit, Horse, Donkey, Mule, Skeleton
 
 ## Requirements
 
-- Minecraft Java Edition **26.1.2**
-- [NeoForge](https://neoforged.net/) for that Minecraft version
+- Minecraft Java Edition **26.1 to 26.1.2**
+- [Minecraft Forge](https://files.minecraftforge.net/) for that Minecraft version (Forge 62+ for 26.1, 63+ for 26.1.1, 64+ for 26.1.2)
 
 ## Notes
 
