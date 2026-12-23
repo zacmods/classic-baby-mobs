@@ -22,7 +22,7 @@ jobs:
         # Every Minecraft version this branch's mods.toml accepts, with its Forge build.
         include:
           - { minecraft: '26.2', forge: '65.1.10' }
-    name: ${{ github.job }} (${{ matrix.minecraft }})
+    name: server (${{ matrix.minecraft }})
     env:
       VERSION_ARGS: -Pminecraft_version=${{ matrix.minecraft }} -Pforge_version=${{ matrix.forge }}
     steps:
@@ -63,7 +63,7 @@ jobs:
         # Every Minecraft version this branch's mods.toml accepts, with its Forge build.
         include:
           - { minecraft: '26.2', forge: '65.1.10' }
-    name: ${{ github.job }} (${{ matrix.minecraft }})
+    name: client (${{ matrix.minecraft }})
     env:
       VERSION_ARGS: -Pminecraft_version=${{ matrix.minecraft }} -Pforge_version=${{ matrix.forge }}
     steps:
