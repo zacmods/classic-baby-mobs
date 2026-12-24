@@ -84,7 +84,8 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
           DISPLAY: ':99'
           # Writes every class Mixin changes to run/.mixin.out, so the check below can see the mod's mixins took effect.
-          JAVA_TOOL_OPTIONS: '-Dmixin.debug.export=true'
+          # GitHub's machines have no graphics card; let the game use software (CPU) Vulkan, as NeoForge's own client test does.
+          JAVA_TOOL_OPTIONS: '-Dmixin.debug.export=true -Drenderpearl.vulkan.allowcpudevice=true'
         run: |
           chmod +x gradlew
           ./gradlew $VERSION_ARGS classes --console=plain -q
